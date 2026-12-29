@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dasbor Operasional Water Treatment Terpadu (2027)</title>
+<style>
+:root {
+ --primary: #0284c7;
+ --primary-dark: #0369a1;
+ --primary-light: #e0f2fe;
+ --success: #16a34a;
+ --success-light: #dcfce7;
+ --warning: #d97706;
+ --warning-light: #fef3c7;
+ --danger: #dc2626;
+ --danger-light: #fee2e2;
+ --purple: #7c3aed;
+ --bg: #f0f9ff;
+ --card: #ffffff;
+ --text: #0f172a;
+ --muted: #475569;
+ --border: #bae6fd;
+ --bd-soft: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+header {
+ background: linear-gradient(135deg, #0369a1, #0ea5e9);
+ color: #fff;
+ padding: 1.4rem 1rem;
+ text-align: center;
+ box-shadow: 0 2px 10px rgba(3, 105, 161, 0.2);
+}
+header h1 { font-size: 1.45rem; margin-bottom: 0.2rem; }
+header p { opacity: 0.92; font-size: 0.88rem; }
+.clock-pill {
+ display: inline-block;
+ margin-top: 0.5rem;
+ font-size: 0.8rem;
+ background: rgba(255, 255, 255, 0.18);
+ padding: 4px 12px;
+ border-radius: 999px;
+ font-weight: 600;
+}
+.container { max-width: 980px; margin: 1.25rem auto; padding: 0 1rem; }
+.nav-tabs {
+ display: flex;
+ gap: 0.5rem;
+ overflow-x: auto;
+ margin-bottom: 1.25rem;
+ padding-bottom: 4px;
+ -webkit-overflow-scrolling: touch;
+}
+.tab-btn {
+ flex: 1 0 auto;
+ min-width: 110px;
+ padding: 0.7rem 0.9rem;
+ background: var(--primary-light);
+ color: var(--primary-dark);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ cursor: pointer;
+ font-weight: 600;
+ font-size: 0.88rem;
+ transition: all 0.15s ease;
+ touch-action: manipulation;
+}
+.tab-btn:hover { background: var(--border); }
+.tab-btn.active {
+ background: var(--primary);
+ color: #fff;
+ border-color: var(--primary-dark);
+ box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ gap: 1rem;
+ margin-bottom: 1.25rem;
+}
+.card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem;
+ margin-bottom: 1.25rem;
+ box-shadow: 0 2px 8px rgba(2, 132, 199, 0.06);
+}
+.card h2 { font-size: 1.08rem; color: var(--primary-dark); margin-bottom: 0.7rem; }
+.card-header-flex {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 0.75rem;
+ margin-bottom: 0.75rem;
+}
+.card-header-flex h2 { margin-bottom: 0; }
+.card-header-flex select { width: auto; min-width: 210px; }
+.kpi-card {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1rem;
+ text-align: center;
+ box-shadow: 0 2px 6px rgba(2, 132, 199, 0.05);
+}
+.kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin: 0.25rem 0; }
+.kpi-sub { font-size: 0.76rem; color: var(--muted); }
+.param-section {
+ background: #f8fafc;
+ border: 1px solid var(--bd-soft);
+ border-radius: 10px;
+ padding: 0.9rem;
+ margin-bottom: 1rem;
+}
+.param-section h3 {
+ font-size: 0.95rem;
+ color: var(--primary-dark);
+ margin-bottom: 0.6rem;
+ border-bottom: 1px solid var(--bd-soft);
+ padding-bottom: 0.35rem;
+}
+.param-subtitle {
+ font-size: 0.78rem;
+ font-weight: 700;
+ color: var(--muted);
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin: 0.5rem 0 0.4rem;
+}
+.param-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+ gap: 0.65rem;
+}
+.form-group { margin-bottom: 0.85rem; }
+.param-grid .form-group { margin-bottom: 0.2rem; }
+label { display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.85rem; color: #1e293b; }
+input, select, textarea {
+ width: 100%;
+ padding: 0.62rem 0.75rem;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ font-size: 0.92rem;
+ background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+ outline: none;
+ border-color: var(--primary);
+ box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+.btn {
+ display: inline-block;
+ width: 100%;
+ padding: 0.72rem 1rem;
+ background: var(--success);
+ color: #fff;
+ border: none;
+ border-radius: 8px;
+ font-size: 0.94rem;
+ font-weight: 600;
+ cursor: pointer;
+ transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.92; }
+.btn-primary { background: var(--primary); }
+.btn-sm {
+ width: auto;
+ padding: 0.45rem 0.85rem;
+ font-size: 0.84rem;
+ background: var(--card);
+ color: var(--text);
+ border: 1px solid var(--bd-soft);
+ border-radius: 8px;
+ cursor: pointer;
+ font-weight: 600;
+}
+.btn-sm:hover { border-color: var(--primary); color: var(--primary); }
+.chart-wrap, .table-wrap { width: 100%; overflow-x: auto; }
+canvas { width: 100%; height: 260px; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.7rem; font-size: 0.83rem; color: var(--muted); justify-content: center; }
+.legend-item { display: flex; align-items: center; gap: 0.38rem; }
+.dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; font-size: 0.83rem; }
+th, td { border-bottom: 1px solid var(--bd-soft); text-align: left; padding: 0.5rem 0.4rem; vertical-align: top; }
+th { color: var(--primary-dark); background: #f8fafc; white-space: nowrap; }
+.badge { padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.73rem; font-weight: 700; white-space: nowrap; display: inline-block; }
+.badge-pri { background: var(--primary-light); color: var(--primary-dark); }
+.badge-ok { background: var(--success-light); color: #166534; }
+.badge-warn { background: var(--warning-light); color: #92400e; }
+.badge-err { background: var(--danger-light); color: #991b1b; }
+.schedule-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+ gap: 0.65rem;
+}
+.schedule-item {
+ background: #f8fafc;
+ border: 1px solid var(--bd-soft);
+ border-left: 4px solid var(--primary);
+ border-radius: 8px;
+ padding: 0.65rem 0.75rem;
+ font-size: 0.84rem;
+}
+.schedule-item strong { display: block; color: var(--primary-dark); }
+.days-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+ gap: 0.75rem;
+}
+.day-card-btn {
+ background: var(--card);
+ border: 1.5px solid var(--border);
+ border-radius: 12px;
+ padding: 1rem;
+ text-align: left;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ width: 100%;
+}
+.day-card-btn:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
+.day-card-btn .dn { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+.day-card-btn .da { font-size: 0.82rem; color: var(--muted); margin: 0.2rem 0 0.6rem; }
+.units-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+ gap: 0.7rem;
+}
+.unit-card-btn {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 0.6rem;
+ background: var(--card);
+ border: 1.5px solid var(--bd-soft);
+ border-radius: 10px;
+ padding: 0.85rem 1rem;
+ text-align: left;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ width: 100%;
+}
+.unit-card-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+.unit-card-btn.done { background: var(--success-light); border-color: #86efac; }
+.unit-code { font-weight: 700; font-size: 0.96rem; color: var(--text); }
+.unit-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.crumb {
+ display: flex;
+ align-items: center;
+ gap: 0.6rem;
+ flex-wrap: wrap;
+ margin-bottom: 0.9rem;
+ font-size: 0.84rem;
+ color: var(--muted);
+}
+.hide { display: none !important; }
+.save-confirm {
+ display: flex;
+ align-items: flex-start;
+ gap: 0.6rem;
+ padding: 0.75rem 0.95rem;
+ border-radius: 10px;
+ font-size: 0.88rem;
+ font-weight: 600;
+ margin-top: 0.85rem;
+ border: 1px solid transparent;
+ line-height: 1.4;
+}
+.save-confirm .status-dot {
+ width: 11px;
+ height: 11px;
+ border-radius: 999px;
+ margin-top: 4px;
+ flex-shrink: 0;
+}
+.save-confirm.status-ok {
+ background: var(--success-light);
+ color: #166534;
+ border-color: #86efac;
+}
+.save-confirm.status-ok .status-dot { background: var(--success); }
+.save-confirm.status-warn {
+ background: var(--warning-light);
+ color: #92400e;
+ border-color: #fcd34d;
+}
+.save-confirm.status-warn .status-dot { background: var(--warning); }
+.save-confirm.status-err {
+ background: var(--danger-light);
+ color: #991b1b;
+ border-color: #fca5a5;
+}
+.save-confirm.status-err .status-dot { background: var(--danger); }
+.saved-banner {
+ background: var(--success-light);
+ color: #166534;
+ border: 1px solid #86efac;
+ padding: 0.65rem 0.9rem;
+ border-radius: 8px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ margin-bottom: 0.9rem;
+}
+.toast {
+ position: fixed;
+ bottom: 20px;
+ left: 50%;
+ transform: translateX(-50%);
+ background: #0f172a;
+ color: #fff;
+ padding: 0.72rem 1.2rem;
+ border-radius: 10px;
+ font-size: 0.88rem;
+ display: none;
+ z-index: 999;
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.note { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; }
+.progress-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.55rem; }
+.progress-lbl { width: 70px; font-size: 0.84rem; font-weight: 600; }
+.progress-track { flex: 1; height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #16a34a); border-radius: 99px; transition: width 0.3s ease; }
+.progress-val { width: 82px; text-align: right; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.riwayat { max-height: 360px; overflow: auto; }
+</style>
+</head>
+<body>
+
+<header>
+ <h1>Dasbor Operasional Water Treatment</h1>
+ <p>Monitoring Inspeksi Bertingkat, Laporan Harian, Stok Kimia &amp; Grafik Tren Per Area (Periode 2027)</p>
+ <div class="clock-pill" id="liveClock">Memuat waktu...</div>
+</header>
+
+<div class="container">
+ <div class="nav-tabs" role="tablist" aria-label="Menu Navigasi">
+ <button type="button" class="tab-btn active" data-tab="grafik" role="tab" aria-selected="true">Ringkasan &amp; Grafik</button>
+ <button type="button" class="tab-btn" data-tab="inspeksi" role="tab" aria-selected="false">Inspeksi</button>
+ <button type="button" class="tab-btn" data-tab="harian" role="tab" aria-selected="false">Laporan Harian</button>
+ <button type="button" class="tab-btn" data-tab="kimia" role="tab" aria-selected="false">Stok Kimia</button>
+ <button type="button" class="tab-btn" data-tab="pengaturan" role="tab" aria-selected="false">Pengaturan</button>
+ </div>
+
+ <!-- TAB 1: RINGKASAN & GRAFIK -->
+ <div id="grafik" class="tab-content active" role="tabpanel">
+ <div class="grid">
+ <div class="kpi-card">
+ <div class="kpi-label">Total PAC</div>
+ <div class="kpi-value" id="kpiPac">60 kg</div>
+ <div class="kpi-sub" id="kpiPacSub">Sumber: Google Sheet Stok Kimia</div>
+ </div>
+ <div class="kpi-card">
+ <div class="kpi-label">Total Kaporit</div>
+ <div class="kpi-value" id="kpiKaporit">90 kg</div>
+ <div class="kpi-sub" id="kpiKaporitSub">Sumber: Google Sheet Stok Kimia</div>
+ </div>
+ <div class="kpi-card">
+ <div class="kpi-label">Total Soda Ash</div>
+ <div class="kpi-value" id="kpiSoda">0 kg</div>
+ <div class="kpi-sub" id="kpiSodaSub">Sumber: Google Sheet Stok Kimia</div>
+ </div>
+ <div class="kpi-card">
+ <div class="kpi-label">Inspeksi Normal</div>
+ <div class="kpi-value" id="kpiInspeksi">-</div>
+ <div class="kpi-sub">Status peralatan baik</div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header-flex">
+ <h2>Sinkronisasi Stok Kimia Langsung</h2>
+ <button type="button" class="btn-sm" id="btnRefreshStock">Muat Ulang Stok</button>
+ </div>
+ <p class="note" id="stockSyncStatus">Menarik data sisa stok terbaru dari Google Sheet...</p>
+ </div>
+
+ <div style="display:none" class="card">
+ <div class="card-header-flex">
+ <h2>Filter Area Grafik Tren</h2>
+ <select id="chartAreaFilter" aria-label="Pilih area untuk grafik tren">
+ <option value="TAMBANG">Senin - Tambang (Area Tambang)</option>
+ <option value="WATER TREATMENT" selected>Selasa - Water Treatment</option>
+ <option value="COMBINED AREA">Rabu - Combined Area</option>
+ <option value="WASTE WATER TREATMENT">Kamis - Waste Water Treatment</option>
+ <option value="CONDITIONING TOWER">Jumat - Conditioning Tower</option>
+ </select>
+ </div>
+ <p class="note" id="chartAreaSubtitle">Belum ada data inspeksi periode 2027. Silakan input data melalui menu Inspeksi.</p>
+ </div>
+
+ <div class="card"><h2>Kondisi Alat (Preventive)</h2><div id="kondisiAlat"></div></div>
+<div class="card"><h2>Penggunaan Air (Laporan Operator)</h2><select id="airItem" aria-label="Pilih jenis pemakaian air"></select><div id="grafikAir"></div></div>
+<div class="card">
+ <div class="card-header-flex">
+ <h2>Inspeksi Minggu Ini (Sudah / Belum)</h2>
+ <span class="badge badge-pri" id="weeklyProgressBadge">0% selesai</span>
+ </div>
+ <div id="weeklyProgressBars"></div>
+<div id="belumHariIni" class="note"></div>
+ </div>
+
+ <div style="display:none" class="card">
+ <h2>Kurva Tren Vibrasi (mm/s)</h2>
+ <div class="chart-wrap">
+ <canvas id="vibrasiChart" width="840" height="260"></canvas>
+ </div>
+ <div class="legend">
+ <div class="legend-item"><span class="dot" style="background:#0284c7"></span>Motor DE V</div>
+ <div class="legend-item"><span class="dot" style="background:#0ea5e9"></span>Motor NDE V</div>
+ <div class="legend-item"><span class="dot" style="background:#d97706"></span>Pompa DE V</div>
+ <div class="legend-item"><span class="dot" style="background:#dc2626"></span>Pompa NDE V</div>
+ </div>
+ </div>
+
+ <div style="display:none" class="card">
+ <h2>Kurva Tren Suhu (°C)</h2>
+ <div class="chart-wrap">
+ <canvas id="suhuChart" width="840" height="260"></canvas>
+ </div>
+ <div class="legend">
+ <div class="legend-item"><span class="dot" style="background:#0369a1"></span>Motor DE</div>
+ <div class="legend-item"><span class="dot" style="background:#16a34a"></span>Motor BD</div>
+ <div class="legend-item"><span class="dot" style="background:#d97706"></span>Pompa DE</div>
+ <div class="legend-item"><span class="dot" style="background:#dc2626"></span>Pompa BD</div>
+ </div>
+ </div>
+
+ <div style="display:none" class="card">
+ <h2>Kurva Tren Kualitas Air (pH &amp; Turbidity)</h2>
+ <div class="chart-wrap">
+ <canvas id="kualitasChart" width="840" height="260"></canvas>
+ </div>
+ <div class="legend">
+ <div class="legend-item"><span class="dot" style="background:#7c3aed"></span>pH Air</div>
+ <div class="legend-item"><span class="dot" style="background:#0d9488"></span>Turbidity (NTU)</div>
+ </div>
+ </div>
+
+ <div style="display:none" class="card">
+ <h2>Tren Pemakaian Bahan Kimia Bulanan</h2>
+ <div class="chart-wrap">
+ <canvas id="kimiaChart" width="840" height="260"></canvas>
+ </div>
+ <div class="legend">
+ <div class="legend-item"><span class="dot" style="background:#0284c7"></span>PAC (kg)</div>
+ <div class="legend-item"><span class="dot" style="background:#16a34a"></span>Kaporit (kg)</div>
+ <div class="legend-item"><span class="dot" style="background:#dc2626"></span>Soda Ash (kg)</div>
+ </div>
+ </div>
+
+ <div class="card">
+ <h2>Jadwal Inspeksi Harian</h2>
+ <div class="schedule-grid">
+ <div class="schedule-item"><strong>Senin</strong>Tambang (Area Tambang)</div>
+ <div class="schedule-item"><strong>Selasa</strong>Water Treatment</div>
+ <div class="schedule-item"><strong>Rabu</strong>Combined Area</div>
+ <div class="schedule-item"><strong>Kamis</strong>Waste Water Treatment</div>
+ <div class="schedule-item"><strong>Jumat</strong>Conditioning Tower</div>
+ </div>
+ </div>
+
+ <div class="card">
+ <h2>Parameter Standar Operasional (Referensi Cepat)</h2>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr><th>Parameter</th><th>Satuan</th><th>Standar Acuan</th></tr>
+ </thead>
+ <tbody>
+   <tr><td>TDS</td><td>ppm</td><td>&lt; 500 ppm</td></tr>
+ <tr><td>Residual Chlorine</td><td>ppm</td><td>0.2 - 0.5 ppm</td></tr>
+ <tr><td>Differential Pressure (Sand Filter)</td><td>bar</td><td>&lt; 1.0 bar</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+
+ <!-- TAB 2: INSPEKSI BERTINGKAT (Senin - Jumat -> Kode Alat -> Form Vibrasi & Suhu) -->
+ <div id="inspeksi" class="tab-content" role="tabpanel">
+ <!-- Langkah 1: Pilih Hari -->
+ <div id="inspStepDays" class="card">
+ <div class="card-header-flex">
+ <h2>Menu Inspeksi - Pilih Hari (Senin s/d Jumat)</h2>
+ <span class="badge badge-pri">Langkah 1 / 3</span>
+ </div>
+ <p class="note" style="margin-top:0;margin-bottom:0.85rem;">Klik salah satu hari kerja untuk menampilkan daftar kode alat pada area tersebut.</p>
+ <div class="days-grid" id="daysGrid"></div>
+ </div>
+
+ <!-- Langkah 2: Daftar Kode Alat -->
+ <div id="inspStepUnits" class="card hide">
+ <div class="crumb">
+ <button type="button" class="btn-sm" id="btnBackToDays">&larr; Pilih Hari</button>
+ <span id="unitsCrumb">Inspeksi</span>
+ </div>
+ <div class="card-header-flex">
+ <h2 id="unitsHeading">Daftar Kode Alat</h2>
+ <span class="badge badge-pri">Langkah 2 / 3</span>
+ </div>
+ <p class="note" style="margin-top:0;margin-bottom:0.85rem;">Klik kode alat satu per satu untuk membuka formulir isian vibrasi dan suhu.</p>
+ <div class="units-grid" id="unitsGrid"></div>
+ </div>
+
+ <!-- Langkah 3: Formulir Vibrasi & Suhu -->
+ <div id="inspStepForm" class="card hide">
+ <div class="crumb">
+ <button type="button" class="btn-sm" id="btnBackToUnits">&larr; Daftar Kode Alat</button>
+ <span id="formCrumb">Inspeksi</span>
+ </div>
+ <div class="card-header-flex">
+ <h2 id="formHeading">Formulir Inspeksi Unit</h2>
+ <span class="badge badge-pri">Langkah 3 / 3</span>
+ </div>
+
+ <div id="lastSavedBanner" class="saved-banner hide"></div>
+
+ <form id="formInspeksi" data-type="inspeksi">
+ <input type="hidden" id="insHari" name="hari" />
+ <input type="hidden" id="insArea" name="area" />
+ <input type="hidden" id="insUnitId" name="unit_id" />
+ <input type="hidden" id="insAlat" name="alat" />
+<div class="form-group"><label>Inspektor</label><input type="text" name="inspektor" required /></div>
+
+
+ <div class="form-group">
+ <label for="insDate">Tanggal Inspeksi</label>
+ <input type="date" id="insDate" name="date" required />
+ </div>
+
+ <div class="form-group"><label>Kondisi Alat</label><select name="operasi" id="insOperasi"><option>Operasi</option><option>Standby</option></select></div>
+<div class="param-section">
+ <h3>Parameter Motor</h3>
+ <div class="param-subtitle">Vibrasi Motor (mm/s)</div>
+ <div class="param-grid">
+ <div class="form-group">
+ <label for="motor_vib_de_v">DE V</label>
+ <input type="text" id="motor_vib_de_v" name="motor_vib_de_v" placeholder="mm/s" />
+ </div>
+ <div class="form-group">
+ <label for="motor_vib_de_h">DE H</label>
+ <input type="text" id="motor_vib_de_h" name="motor_vib_de_h" placeholder="mm/s" />
+ </div>
+ <div class="form-group">
+ <label for="motor_vib_nde_v">NDE V</label>
+ <input type="text" id="motor_vib_nde_v" name="motor_vib_nde_v" placeholder="mm/s" />
+ </div>
+ <div class="form-group">
+ <label for="motor_vib_nde_h">NDE H</label>
+ <input type="text" id="motor_vib_nde_h" name="motor_vib_nde_h" placeholder="mm/s" />
+ </div>
+ </div>
+ <div class="param-subtitle">Suhu Motor (°C)</div>
+ <div class="param-grid">
+ <div class="form-group">
+ <label for="motor_temp_de">DE</label>
+ <input type="text" id="motor_temp_de" name="motor_temp_de" placeholder="°C" />
+ </div>
+ <div class="form-group">
+ <label for="motor_temp_bd">BD</label>
+ <input type="text" id="motor_temp_bd" name="motor_temp_bd" placeholder="°C" />
+ </div>
+ <div class="form-group">
+ <label for="motor_temp_nde">NDE</label>
+ <input type="text" id="motor_temp_nde" name="motor_temp_nde" placeholder="°C" />
+ </div>
+ </div>
+ </div>
+
+ <div class="param-section">
+ <h3>Parameter Pompa / Unit</h3>
+ <div class="param-subtitle">Vibrasi Pompa (mm/s)</div>
+ <div class="param-grid">
+ <div class="form-group">
+ <label for="pompa_vib_de_v">DE V</label>
+ <input type="text" id="pompa_vib_de_v" name="pompa_vib_de_v" placeholder="mm/s" />
+ </div>
+ <div class="form-group">
+ <label for="pompa_vib_de_h">DE H</label>
+ <input type="text" id="pompa_vib_de_h" name="pompa_vib_de_h" placeholder="mm/s" />
+ </div>
+ <div class="form-group">
+ <label for="pompa_vib_nde_v">NDE V</label>
+ <input type="text" id="pompa_vib_nde_v" name="pompa_vib_nde_v" placeholder="mm/s" />
+ </div>
+ <div class="form-group">
+ <label for="pompa_vib_nde_h">NDE H</label>
+ <input type="text" id="pompa_vib_nde_h" name="pompa_vib_nde_h" placeholder="mm/s" />
+ </div>
+ </div>
+ <div class="param-subtitle">Suhu Pompa (°C)</div>
+ <div class="param-grid">
+ <div class="form-group">
+ <label for="pompa_temp_de">DE</label>
+ <input type="text" id="pompa_temp_de" name="pompa_temp_de" placeholder="°C" />
+ </div>
+ <div class="form-group">
+ <label for="pompa_temp_bd">BD</label>
+ <input type="text" id="pompa_temp_bd" name="pompa_temp_bd" placeholder="°C" />
+ </div>
+ <div class="form-group">
+ <label for="pompa_temp_nde">NDE</label>
+ <input type="text" id="pompa_temp_nde" name="pompa_temp_nde" placeholder="°C" />
+ </div>
+ </div>
+ </div>
+
+
+ <div class="form-group">
+ <label for="insStatus">Status Kondisi</label>
+ <select id="insStatus" name="status" required>
+ <option value="Normal">Normal (Baik)</option>
+ <option value="Perlu Perhatian">Perlu Perhatian</option>
+ <option value="Tidak Baik">Tidak Baik / Gangguan</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label for="insCatatan">Catatan / Tindak Lanjut</label>
+ <textarea id="insCatatan" name="catatan" rows="2" placeholder="Kebocoran, suara abnormal, tekanan, dll."></textarea>
+ </div>
+ <button type="submit" class="btn">Simpan Data Inspeksi</button>
+ <div id="insSaveConfirm" class="save-confirm hide" role="status" aria-live="polite"></div>
+ </form>
+ </div>
+
+ <div class="card">
+ <div class="card-header-flex">
+ <h2>Riwayat Inspeksi</h2>
+ <button type="button" class="btn-sm" id="btnResetInsp">Reset Progres Unit</button>
+ </div>
+ <div id="riwayatInspeksi" class="table-wrap riwayat"></div>
+ </div>
+ </div>
+
+ <!-- TAB 3: LAPORAN HARIAN -->
+ <div id="harian" class="tab-content" role="tabpanel">
+ <div class="card">
+ <h2>Laporan Harian Operator</h2>
+ <form id="formHarian" data-type="harian">
+<div class="form-group"><label>Tanggal</label><input type="date" name="date" required /></div>
+<div class="form-group"><label>Operator</label><input type="text" name="pelaksana" required /></div>
+<h3>PRODUKSI AIR - BTA 2</h3>
+<div class="form-group"><label>Water source from river (m³)</label><input type="text" inputmode="decimal" name="a0" /></div>
+<div class="form-group"><label>Water source to WT equipment (m³)</label><input type="text" inputmode="decimal" name="a1" /></div>
+<div class="form-group"><label>Fresh water to domestic water tank (m³)</label><input type="text" inputmode="decimal" name="a2" /></div>
+<div class="form-group"><label>Fresh water to CW tank (m³)</label><input type="text" inputmode="decimal" name="a3" /></div>
+<div class="form-group"><label>Domestic (m³)</label><input type="text" inputmode="decimal" name="a4" /></div>
+<div class="form-group"><label>CW (m³)</label><input type="text" inputmode="decimal" name="a5" /></div>
+<div class="form-group"><label>CW2 (m³)</label><input type="text" inputmode="decimal" name="a6" /></div>
+<div class="form-group"><label>Hydrant water (m³)</label><input type="text" inputmode="decimal" name="a7" /></div>
+<div class="form-group"><label>Warm water to cooling tower (m³)</label><input type="text" inputmode="decimal" name="a8" /></div>
+<div class="form-group"><label>Warm water to gravity filter tank (m³)</label><input type="text" inputmode="decimal" name="a9" /></div>
+<h3>PENGOLAHAN LIMBAH</h3>
+<div class="form-group"><label>Limbah dari pabrik (m³)</label><input type="text" inputmode="decimal" name="a10" /></div>
+<div class="form-group"><label>Hasil olahan limbah (m³)</label><input type="text" inputmode="decimal" name="a11" /></div>
+<h3>DISTRIBUSI AIR - PERALATAN PABRIK 2</h3>
+<div class="form-group"><label>Air Compressor (m³)</label><input type="text" inputmode="decimal" name="a12" /></div>
+<div class="form-group"><label>RM Hydraulic (m³)</label><input type="text" inputmode="decimal" name="a13" /></div>
+<div class="form-group"><label>RM Water Spray (m³)</label><input type="text" inputmode="decimal" name="a14" /></div>
+<div class="form-group"><label>RM Conditioning Tower (m³)</label><input type="text" inputmode="decimal" name="a15" /></div>
+<div class="form-group"><label>Kiln Tyre (m³)</label><input type="text" inputmode="decimal" name="a16" /></div>
+<div class="form-group"><label>Kiln Tyre 2 (m³)</label><input type="text" inputmode="decimal" name="a17" /></div>
+<div class="form-group"><label>Kiln Tyre 3 (m³)</label><input type="text" inputmode="decimal" name="a18" /></div>
+<div class="form-group"><label>Kiln Hydraulic (m³)</label><input type="text" inputmode="decimal" name="a19" /></div>
+<div class="form-group"><label>Coal Mill Hydraulic (m³)</label><input type="text" inputmode="decimal" name="a20" /></div>
+<div class="form-group"><label>Cooler Hydraulic (m³)</label><input type="text" inputmode="decimal" name="a21" /></div>
+<div class="form-group"><label>CM 5 Water Spray (m³)</label><input type="text" inputmode="decimal" name="a22" /></div>
+<div class="form-group"><label>CM 6 Water Spray (m³)</label><input type="text" inputmode="decimal" name="a23" /></div>
+<h3>PEMAKAIAN AIR WATER INTAKE</h3>
+<div class="form-group"><label>BTA 1 (m³)</label><input type="text" inputmode="decimal" name="a24" /></div>
+<div class="form-group"><label>BTA 2 (m³)</label><input type="text" inputmode="decimal" name="a25" /></div>
+<div class="form-group"><label>Catatan</label><input type="text" name="catatan" /></div>
+<button type="submit" class="btn">Simpan Laporan Operator</button>
+<button type="button" class="btn" id="btnWA">Salin teks WA</button>
+<div id="harianSaveConfirm" class="save-confirm hide" role="status"></div>
+</form>
+ </div>
+<div class="card"><h2>Riwayat Laporan Harian</h2><div id="riwayatHarian" class="table-wrap riwayat"><p class="note">Belum ada riwayat. Pastikan URL Web App sudah diisi.</p></div></div>
+
+ <div class="card"><h2>Laporan Harian Preventive (Prev)</h2><form id="formPrev" data-type="prev">
+<div class="form-group"><label>Tanggal</label><input type="date" name="date" required /></div>
+<div class="form-group"><label>Kode Alat</label><input type="text" name="kode" list="daftarAlat" placeholder="Pilih atau ketik kode alat" required /><datalist id="daftarAlat"></datalist></div>
+<div class="form-group"><label>Keterangan</label><textarea name="keterangan" rows="3" required></textarea></div>
+<div class="form-group"><label>Personil</label><input type="text" name="personil" placeholder="Nama personil" required /></div>
+<button type="submit" class="btn">Simpan Laporan Prev</button><div id="prevSaveConfirm" class="save-confirm hide" role="status"></div></form></div>
+<div class="card"><h2>Riwayat Preventive</h2><div id="riwayatPrev" class="table-wrap riwayat"><p class="note">Belum ada riwayat.</p></div></div>
+</div>
+
+ <!-- TAB 4: STOK KIMIA -->
+ <div id="kimia" class="tab-content" role="tabpanel">
+ <div class="card">
+ <h2>Input Pemakaian Bahan Kimia (Harian)</h2>
+ <form id="formKimia" data-type="kimia">
+ <div class="form-group">
+ <label>Tanggal</label>
+ <input type="date" name="date" required />
+ </div>
+ <div class="form-group">
+ <label>Jenis Kimia</label>
+ <select name="jenis">
+ <option value="PAC">PAC (kg)</option>
+ <option value="KAPORIT">Kaporit (kg)</option>
+ <option value="SODA ASH">Soda Ash (kg)</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label>Pemakaian Hari Ini (kg)</label>
+ <input type="number" step="any" name="pakai" required />
+ </div>
+ <button type="submit" class="btn">Simpan Data Kimia</button>
+ <div id="kimiaSaveConfirm" class="save-confirm hide" role="status" aria-live="polite"></div>
+ </form>
+ </div>
+<div class="card"><h2>Riwayat Stok Kimia</h2><div id="riwayatKimia" class="table-wrap riwayat"><p class="note">Belum ada riwayat. Pastikan URL Web App sudah diisi.</p></div></div>
+
+ </div>
+
+ <!-- TAB 5: PENGATURAN -->
+ <div id="pengaturan" class="tab-content" role="tabpanel">
+ <div class="card">
+ <h2>Integrasi Google Apps Script &amp; Google Sheet</h2>
+ <div class="form-group">
+ <label>Web App URL (Google Apps Script)</label>
+ <input type="text" id="webAppUrl" placeholder="Tempel URL Web App Apps Script di sini" />
+ </div>
+ <button type="button" class="btn btn-primary" id="btnSaveSettings">Simpan Pengaturan</button>
+ <p class="note">Jika URL Web App mendukung doGet(), dasbor akan mengambil data stok dari sana. Jika tidak diisi atau gagal, dasbor otomatis menarik data (GET) langsung dari Google Sheet Pencatatan Stok Kimia Water Treatment. Data inspeksi &amp; laporan tetap tersimpan lokal di browser perangkat ini (localStorage).</p>
+ </div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const OP_GRUP = [["PRODUKSI AIR - BTA 2", ["Water source from river", "Water source to WT equipment", "Fresh water to domestic water tank", "Fresh water to CW tank", "Domestic", "CW", "CW2", "Hydrant water", "Warm water to cooling tower", "Warm water to gravity filter tank"]], ["PENGOLAHAN LIMBAH", ["Limbah dari pabrik", "Hasil olahan limbah"]], ["DISTRIBUSI AIR - PERALATAN PABRIK 2", ["Air Compressor", "RM Hydraulic", "RM Water Spray", "RM Conditioning Tower", "Kiln Tyre", "Kiln Tyre 2", "Kiln Tyre 3", "Kiln Hydraulic", "Coal Mill Hydraulic", "Cooler Hydraulic", "CM 5 Water Spray", "CM 6 Water Spray"]], ["PEMAKAIAN AIR WATER INTAKE", ["BTA 1", "BTA 2"]]];
+ const SHEET_ID = '13r5Qh-Omhax_Ko8GHJV1D99wuFZBW1NA_1LCKN6vDDM';
+ const SHEET_NAME = 'Stok Kimia';
+ const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(SHEET_NAME);
+
+ let latestSheetStock = { pac: 60, kaporit: 90, soda: 0 };
+
+ const EMPTY_KIMIA_DATA = {
+ labels: [],
+ pac: [],
+ kaporit: [],
+ soda: []
+ };
+
+ const INSPEKSI_SCHEDULE = [
+ {
+ day: 'Senin',
+ areaKey: 'TAMBANG',
+ areaLabel: 'Area Tambang',
+ units: [
+{ id: '14WP14', name: 'Water Pump Tambang 14WP14' },
+{ id: '14WP15', name: 'Water Pump Tambang 14WP15' },
+ { id: '14WP16', name: 'Pompa / Unit 14WP16' },
+ { id: '14WP17', name: 'Pompa / Unit 14WP17' },
+ { id: 'SA36', name: 'Stasiun / Unit SA36' },
+ { id: 'SA37', name: 'Stasiun / Unit SA37' }
+ ]
+ },
+ {
+ day: 'Selasa',
+ areaKey: 'WATER TREATMENT',
+ areaLabel: 'Water Treatment',
+ units: [
+ { id: '913PU04', name: 'RAW WATER RESERVOIR SUBMERSIBLE PUMP #1' },
+ { id: '913PU05', name: 'RAW WATER RESERVOIR SUBMERSIBLE PUMP #2' },
+ { id: '913WT09RR01 (01)', name: 'MECHANICAL MIXING STIRRER #1' },
+ { id: '913WT09RR01 (02)', name: 'MECHANICAL MIXING STIRRER #2' },
+ { id: '913WT09RR01 (03)', name: 'MECHANICAL MIXING STIRRER #3' },
+ { id: '913PU06', name: 'PRESSURE DISSOLVED CENTRIFUGAL PUMP' },
+ { id: '913AT07', name: 'PRESSURE DISSOLVED AIR COMPRESSOR' },
+ { id: '913WT09FR03', name: 'FLOATATION MOVABLE MOOD FILTER' },
+ { id: '913WT09CM04', name: 'WATER TREATMENT AIR COMPRESSED' },
+ { id: '913WT09PU06', name: 'CENTRIFUGAL BACK WASH PUMP' },
+ { id: '913TS10PU01', name: 'DISINFECTANT DOSING PUMP #1' },
+ { id: '913TS10PU02', name: 'DISINFECTANT DOSING PUMP #2' },
+ { id: '913TS10PU03', name: 'DISINFECTANT DOSING PUMP #3' },
+ { id: '913TS10PU04', name: 'DISINFECTANT DOSING PUMP #4' },
+ { id: '913TS11MT01', name: 'COAGULANT STIRRER PUMP' },
+ { id: '913TS11PU01', name: 'COAGULANT DOSING PUMP #1' },
+ { id: '913TS11PU02', name: 'COAGULANT DOSING PUMP #2' },
+ { id: '919TS35PU01', name: 'STABILIZER DOSING PUMP #1' },
+ { id: '919TS35PU02', name: 'STABILIZER DOSING PUMP #2' },
+ { id: '919TW31', name: 'COOLING TOWER #1' },
+ { id: '919TW32', name: 'COOLING TOWER #2' },
+ { id: '919TW33', name: 'COOLING TOWER #3' }
+ ]
+ },
+ {
+ day: 'Rabu',
+ areaKey: 'COMBINED AREA',
+ areaLabel: 'Combine Pump',
+ units: [
+ { id: '919PU52', name: 'Combine Pump 919PU52' },
+ { id: '919PU53', name: 'Combine Pump 919PU53' },
+ { id: '919PU54 (01)', name: 'Combine Pump 919PU54 (01)' },
+ { id: '919PU54 (02)', name: 'Combine Pump 919PU54 (02)' },
+ { id: '919PU08', name: 'Combine Pump 919PU08' },
+ { id: '919PU09', name: 'Combine Pump 919PU09' },
+ { id: '919PU10', name: 'Combine Pump 919PU10' },
+ { id: '919PU20', name: 'Combine Pump 919PU20' },
+ { id: '919PU21', name: 'Combine Pump 919PU21' },
+ { id: '919PU22', name: 'Combine Pump 919PU22' },
+ { id: '919PU41', name: 'Combine Pump 919PU41' },
+ { id: '919PU42', name: 'Combine Pump 919PU42' }
+ ]
+ },
+ {
+ day: 'Kamis',
+ areaKey: 'WASTE WATER TREATMENT',
+ areaLabel: 'Waste Water Treatment',
+ units: [
+ { id: '91NPU02', name: 'Waste Water Treatment 91NPU02' },
+ { id: '91NPU03', name: 'Waste Water Treatment 91NPU03' },
+ { id: '91NWT08PU01', name: 'Waste Water Treatment 91NWT08PU01' },
+ { id: '91NPU09', name: 'Waste Water Treatment 91NPU09' },
+ { id: '91NPU10', name: 'Waste Water Treatment 91NPU10' },
+ { id: '91NPU41', name: 'Waste Water Treatment 91NPU41' },
+ { id: '91NPU16', name: 'Waste Water Treatment 91NPU16' },
+ { id: '91NPU17', name: 'Waste Water Treatment 91NPU17' },
+ { id: '91NPU18', name: 'Waste Water Treatment 91NPU18' },
+ { id: '91NPU27', name: 'Waste Water Treatment 91NPU27' },
+ { id: '91NBL21', name: 'Waste Water Treatment 91NBL21' },
+ { id: '91NBL22', name: 'Waste Water Treatment 91NBL22' },
+ { id: '91NTS23PU01', name: 'Waste Water Treatment 91NTS23PU01' },
+ { id: '91NTS23PU02', name: 'Waste Water Treatment 91NTS23PU02' },
+ { id: '91NTS24MT01', name: 'Waste Water Treatment 91NTS24MT01' },
+ { id: '91NTS24PU01', name: 'Waste Water Treatment 91NTS24PU01' },
+ { id: '91NTS24PU02', name: 'Waste Water Treatment 91NTS24PU02' }
+ ]
+ },
+ {
+ day: 'Jumat',
+ areaKey: 'CONDITIONING TOWER',
+ areaLabel: 'Conditioning Tower / Water Spray',
+ units: [
+ { id: '53AW08 (01)', name: 'Conditioning Tower / Water Spray 53AW08 (01)' },
+ { id: '53AW08 (02)', name: 'Conditioning Tower / Water Spray 53AW08 (02)' }
+ ]
+ }
+ ];
+
+ const EMPTY_TREND = {
+ labels: [],
+ motor_vib_de_v: [],
+ motor_vib_nde_v: [],
+ pompa_vib_de_v: [],
+ pompa_vib_nde_v: [],
+ motor_temp_de: [],
+ motor_temp_bd: [],
+ pompa_temp_de: [],
+ pompa_temp_bd: [],
+ air_ph: [],
+ air_turbidity: []
+ };
+
+ const UNIT_STATUS_KEY = 'wt_unit_records_2027';
+ const LOGS_PREFIX = 'wt_logs_2027_';
+ const KIMIA_CHART_KEY = 'wt_chart_data_2027';
+ function safeGetJson(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { console.error('Gagal membaca localStorage:', key, e); return fallback; } }
+ let unitRecords = safeGetJson(UNIT_STATUS_KEY, {});
+ let selectedDay = null;
+ let selectedUnit = null;
+
+ const toastEl = document.getElementById('toast');
+ let toastTimer = null;
+
+ function showToast(msg) {
+ if (!toastEl) return;
+ toastEl.textContent = msg;
+ toastEl.style.display = 'block';
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 2800);
+ }
+
+ function updateClock() {
+ const el = document.getElementById('liveClock');
+ if (!el) return;
+ const d = new Date();
+ el.textContent =
+ d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }) +
+ ' • ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+ }
+
+ function fmtVal(v) {
+ return v !== undefined && v !== null && v !== '' ? v : '-';
+ }
+
+ function safeSetItem(key, value) {
+ try {
+ localStorage.setItem(key, value);
+ return { ok: true };
+ } catch (err) {
+ console.error('Gagal menyimpan ke localStorage:', key, err);
+ return { ok: false, error: err && err.message ? err.message : String(err) };
+ }
+ }
+
+ function showSaveConfirm(elId, message, level) {
+ const el = document.getElementById(elId);
+ if (!el) return;
+ const tone = (level === 'warn' || level === 'err') ? level : 'ok';
+ el.className = 'save-confirm status-' + tone;
+ el.innerHTML = '<span class="status-dot" aria-hidden="true"></span><span></span>';
+ el.lastChild.textContent = message;
+ }
+
+ function saveUnitRecords() {
+ return safeSetItem(UNIT_STATUS_KEY, JSON.stringify(unitRecords));
+ }
+
+ // Tempel URL Web App di sini agar semua HP/laptop otomatis terhubung
+const SHEET_WEBAPP_URL = '';
+function getSavedUrl() {
+try { return localStorage.getItem('wt_webapp_url') || SHEET_WEBAPP_URL; } catch (e) { return SHEET_WEBAPP_URL; }
+}
+
+ function updateStockKpis(sourceLabel) {
+ const pacEl = document.getElementById('kpiPac');
+ const kapEl = document.getElementById('kpiKaporit');
+ const sodaEl = document.getElementById('kpiSoda');
+ if (pacEl) pacEl.textContent = latestSheetStock.pac + ' kg';
+ if (kapEl) kapEl.textContent = latestSheetStock.kaporit + ' kg';
+ if (sodaEl) sodaEl.textContent = latestSheetStock.soda + ' kg';
+
+ const statusEl = document.getElementById('stockSyncStatus');
+ const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+ if (statusEl && sourceLabel) {
+ statusEl.textContent = 'Data terakhir ditarik (' + waktu + ') dari ' + sourceLabel + '.';
+ }
+ }
+
+ function parseCsvRows(csvText) {
+ const lines = csvText.split(/\r?\n/).filter((l) => l.trim() !== '');
+ return lines.map((line) => {
+ const cols = [];
+ let cur = '';
+ let inQuotes = false;
+ for (let i = 0; i < line.length; i++) {
+ const ch = line[i];
+ if (ch === '"') {
+ if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+ else { inQuotes = !inQuotes; }
+ } else if (ch === ',' && !inQuotes) {
+ cols.push(cur.trim());
+ cur = '';
+ } else {
+ cur += ch;
+ }
+ }
+ cols.push(cur.trim());
+ return cols;
+ });
+ }
+
+ function applyStockRows(rows) {
+ let pac = null;
+ let kaporit = null;
+ let soda = null;
+ for (let i = 1; i < rows.length; i++) {
+ const row = rows[i];
+ if (!row || row.length < 6) continue;
+ const jenis = String(row[1] || '').toUpperCase();
+ const sisa = parseFloat(String(row[5] || '').replace(',', '.'));
+ if (isNaN(sisa)) continue;
+ if (jenis.includes('PAC')) pac = sisa;
+ if (jenis.includes('KAPORIT')) kaporit = sisa;
+ if (jenis.includes('SODA')) soda = sisa;
+ }
+ if (pac !== null) latestSheetStock.pac = pac;
+ if (kaporit !== null) latestSheetStock.kaporit = kaporit;
+ if (soda !== null) latestSheetStock.soda = soda;
+ }
+
+ async function fetchStockFromSheet() {
+ const statusEl = document.getElementById('stockSyncStatus');
+ if (statusEl) statusEl.textContent = 'Menarik data sisa stok terbaru dari Google Sheet...';
+
+ const webAppUrl = getSavedUrl();
+ if (webAppUrl) {
+ try {
+ const res = await fetch(webAppUrl + (webAppUrl.includes('?') ? '&' : '?') + 'action=getStock', { method: 'GET' });
+ if (res.ok) {
+ const json = await res.json();
+ if (json && typeof json.pac !== 'undefined') latestSheetStock.pac = Number(json.pac);
+ if (json && typeof json.kaporit !== 'undefined') latestSheetStock.kaporit = Number(json.kaporit);
+ if (json && typeof json.soda !== 'undefined') latestSheetStock.soda = Number(json.soda);
+ updateStockKpis('Google Apps Script Web App');
+ showToast('Stok kimia diperbarui dari Web App!');
+ return;
+ }
+ } catch (e) {
+ console.warn('GET Web App gagal, mencoba CSV Google Sheet...', e);
+ }
+ }
+
+ try {
+ const res = await fetch(SHEET_CSV_URL, { method: 'GET' });
+ if (!res.ok) throw new Error('HTTP ' + res.status);
+ const csvText = await res.text();
+ const rows = parseCsvRows(csvText);
+ applyStockRows(rows);
+ updateStockKpis('Google Sheet (Stok Kimia)');
+ showToast('Stok kimia diperbarui dari Google Sheet!');
+ } catch (err) {
+ console.error('Gagal menarik data Google Sheet:', err);
+ if (statusEl) statusEl.textContent = 'Gagal menarik data langsung dari Google Sheet. Pastikan akses sheet diset ke "Siapa saja yang memiliki link dapat melihat".';
+ updateStockKpis(null);
+ }
+ }
+
+ function renderTabel(id, rows) {
+const el = document.getElementById(id);
+if (!el || !rows || rows.length < 2) return;
+const table = document.createElement('table');
+[rows[0]].concat(rows.slice(1).reverse().slice(0, 50)).forEach((r, i) => {
+const tr = table.insertRow();
+r.forEach((v) => {
+const cell = document.createElement(i ? 'td' : 'th');
+cell.textContent = v === '' ? '-' : v;
+tr.appendChild(cell);
+});
+});
+el.replaceChildren(table);
+}
+function renderRiwayatSheet() {
+renderTabel('riwayatHarian', safeGetJson('wt_riwayat_harian', []));
+renderTabel('riwayatPrev', safeGetJson('wt_riwayat_prev', []));
+renderTabel('riwayatKimia', safeGetJson('wt_riwayat_kimia', []));
+}
+async function syncFromSheet() {
+const url = getSavedUrl();
+if (!url) return;
+try {
+const json = await (await fetch(url)).json();
+const key = LOGS_PREFIX + 'inspeksi';
+const map = new Map();
+safeGetJson(key, []).concat(json.inspeksi || []).forEach((x) => map.set(x.id || JSON.stringify(x), x));
+const logs = [...map.values()].sort((a, b) => parseInt(b.id || 0, 10) - parseInt(a.id || 0, 10));
+safeSetItem(key, JSON.stringify(logs));
+const resetTs = Number(safeGetJson('wt_reset_ts', 0));
+logs.slice().reverse().forEach((x) => { if (x.unit_id && parseInt(x.id || 0, 10) > resetTs) unitRecords[x.unit_id] = x; });
+saveUnitRecords();
+const c = { labels: [], pac: [], kaporit: [], soda: [] };
+(json.kimia || []).sort((a, b) => a.date.localeCompare(b.date)).forEach((r) => {
+const lbl = r.date.slice(5);
+let i = c.labels.indexOf(lbl);
+if (i < 0) { i = c.labels.push(lbl) - 1; c.pac.push(0); c.kaporit.push(0); c.soda.push(0); }
+const k = /PAC/i.test(r.jenis) ? 'pac' : (/KAPORIT/i.test(r.jenis) ? 'kaporit' : 'soda');
+c[k][i] += Number(r.pakai) || 0;
+});
+safeSetItem(KIMIA_CHART_KEY, JSON.stringify(c));
+renderDaysMenu();
+renderWeeklyProgress();
+safeSetItem('wt_riwayat_harian', JSON.stringify(json.harian || []));
+safeSetItem('wt_riwayat_kimia', JSON.stringify(json.stok || []));
+safeSetItem('wt_riwayat_prev', JSON.stringify(json.prev || []));
+renderRiwayatSheet();
+renderInspeksiHistory();
+drawAllCharts();
+} catch (e) { console.warn('Sinkronisasi gagal', e); }
+}
+function showInspStep(step) {
+ document.getElementById('inspStepDays').classList.toggle('hide', step !== 'days');
+ document.getElementById('inspStepUnits').classList.toggle('hide', step !== 'units');
+ document.getElementById('inspStepForm').classList.toggle('hide', step !== 'form');
+ }
+
+ function renderWeeklyProgress() {
+ const wrap = document.getElementById('weeklyProgressBars');
+ const badge = document.getElementById('weeklyProgressBadge');
+ if (!wrap || !badge) return;
+ let total = 0, done = 0, html = '';
+ INSPEKSI_SCHEDULE.forEach((s) => {
+ const dCount = s.units.filter((u) => sudahMingguIni(u.id)).length;
+ const pct = s.units.length ? Math.round((dCount / s.units.length) * 100) : 0;
+ total += s.units.length;
+ done += dCount;
+ html +=
+ '<div class="progress-row">' +
+ '<div class="progress-lbl">' + s.day + '</div>' +
+ '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+ '<div class="progress-val">' + dCount + '/' + s.units.length + ' (' + pct + '%)</div>' +
+ '</div>';
+ });
+ const totalPct = total ? Math.round((done / total) * 100) : 0;
+ wrap.innerHTML = html;
+ badge.textContent = totalPct + '% selesai';
+ }
+
+ function renderDaysMenu() {
+ const grid = document.getElementById('daysGrid');
+ if (!grid) return;
+ grid.innerHTML = INSPEKSI_SCHEDULE.map((s) => {
+ const dCount = s.units.filter((u) => sudahMingguIni(u.id)).length;
+ return (
+ '<button type="button" class="day-card-btn" data-day="' + s.day + '">' +
+ '<div class="dn">' + s.day + '</div>' +
+ '<div class="da">' + s.areaLabel + '</div>' +
+ '<span class="badge ' + (dCount === s.units.length ? 'badge-ok' : 'badge-pri') + '">' +
+ dCount + '/' + s.units.length + ' selesai' +
+ '</span>' +
+ '</button>'
+ );
+ }).join('');
+ grid.querySelectorAll('.day-card-btn').forEach((btn) => {
+ btn.addEventListener('click', () => {
+ selectedDay = btn.getAttribute('data-day');
+ selectedUnit = null;
+ renderUnitsMenu();
+ showInspStep('units');
+ });
+ });
+ }
+
+ function renderUnitsMenu() {
+ const s = INSPEKSI_SCHEDULE.find((x) => x.day === selectedDay);
+ if (!s) return;
+ document.getElementById('unitsCrumb').textContent = 'Inspeksi / ' + s.day;
+ document.getElementById('unitsHeading').textContent = 'Daftar Kode Alat - ' + s.day + ' (' + s.areaLabel + ')';
+ const grid = document.getElementById('unitsGrid');
+ grid.innerHTML = s.units.map((u) => {
+ const tglPilih = safeGetJson('wt_ins_date', '') || hariIni();
+const lama = unitRecords[u.id];
+const rec = lama && lama.date === tglPilih ? lama : undefined;
+ const isDone = !!rec;
+ const sub = isDone
+ ? ('Vib M/P: ' + fmtVal(rec.motor_vib_de_v) + '/' + fmtVal(rec.pompa_vib_de_v) + ' mm/s • Suhu: ' + fmtVal(rec.motor_temp_de) + '/' + fmtVal(rec.pompa_temp_de) + ' °C')
+ : u.name;
+ return (
+ '<button type="button" class="unit-card-btn ' + (isDone ? 'done' : '') + '" data-unit="' + u.id + '">' +
+ '<div>' +
+ '<div class="unit-code">' + u.id + '</div>' +
+ '<div class="unit-meta">' + sub + '</div>' +
+ '</div>' +
+ '<span class="badge ' + (isDone ? 'badge-ok' : 'badge-warn') + '">' + (isDone ? 'Selesai' : 'Isi Form') + '</span>' +
+ '</button>'
+ );
+ }).join('');
+ grid.querySelectorAll('.unit-card-btn').forEach((btn) => {
+ btn.addEventListener('click', () => {
+ selectedUnit = btn.getAttribute('data-unit');
+ renderUnitForm();
+ showInspStep('form');
+ });
+ });
+ }
+
+ function renderUnitForm() {
+ const s = INSPEKSI_SCHEDULE.find((x) => x.day === selectedDay);
+ const u = s && s.units.find((x) => x.id === selectedUnit);
+ if (!s || !u) return;
+
+ document.getElementById('formCrumb').textContent = 'Inspeksi / ' + s.day + ' / ' + u.id;
+ document.getElementById('formHeading').textContent = u.id + ' - ' + u.name;
+ document.getElementById('insHari').value = s.day;
+ document.getElementById('insArea').value = s.areaKey;
+ document.getElementById('insUnitId').value = u.id;
+ document.getElementById('insAlat').value = u.id + ' - ' + u.name;
+
+ const today = new Date().toISOString().slice(0, 10);
+ const tglPilih = safeGetJson('wt_ins_date', '') || hariIni();
+const lama = unitRecords[u.id];
+const rec = lama && lama.date === tglPilih ? lama : undefined;
+ document.getElementById('insDate').value = tglPilih;
+tandaiTanggal(document.getElementById('insDate'));
+document.getElementById('insOperasi').value = (rec && rec.operasi) || 'Operasi';
+aturStandby();
+const inp = document.querySelector('#formInspeksi [name=inspektor]');
+inp.value = inp.value || safeGetJson('wt_inspektor', '');
+inp.onchange = () => safeSetItem('wt_inspektor', JSON.stringify(inp.value));
+ document.getElementById('motor_vib_de_v').value = rec ? (rec.motor_vib_de_v || '') : '';
+ document.getElementById('motor_vib_de_h').value = rec ? (rec.motor_vib_de_h || '') : '';
+ document.getElementById('motor_vib_nde_v').value = rec ? (rec.motor_vib_nde_v || '') : '';
+ document.getElementById('motor_vib_nde_h').value = rec ? (rec.motor_vib_nde_h || '') : '';
+ document.getElementById('motor_temp_de').value = rec ? (rec.motor_temp_de || '') : '';
+ document.getElementById('motor_temp_bd').value = rec ? (rec.motor_temp_bd || '') : '';
+ document.getElementById('motor_temp_nde').value = rec ? (rec.motor_temp_nde || '') : '';
+ document.getElementById('pompa_vib_de_v').value = rec ? (rec.pompa_vib_de_v || '') : '';
+ document.getElementById('pompa_vib_de_h').value = rec ? (rec.pompa_vib_de_h || '') : '';
+ document.getElementById('pompa_vib_nde_v').value = rec ? (rec.pompa_vib_nde_v || '') : '';
+ document.getElementById('pompa_vib_nde_h').value = rec ? (rec.pompa_vib_nde_h || '') : '';
+ document.getElementById('pompa_temp_de').value = rec ? (rec.pompa_temp_de || '') : '';
+ document.getElementById('pompa_temp_bd').value = rec ? (rec.pompa_temp_bd || '') : '';
+ document.getElementById('pompa_temp_nde').value = rec ? (rec.pompa_temp_nde || '') : '';
+   document.getElementById('insStatus').value = (rec && rec.status) ? rec.status : 'Normal';
+ document.getElementById('insCatatan').value = rec ? (rec.catatan || '') : '';
+
+ const banner = document.getElementById('lastSavedBanner');
+ if (rec) {
+ banner.textContent = 'Data terakhir tersimpan (' + fmtVal(rec.savedAt || rec.date) + ') - Status: ' + fmtVal(rec.status);
+ banner.classList.remove('hide');
+ } else {
+ banner.classList.add('hide');
+ }
+ }
+
+ function showTab(tabId, btn) {
+if (tabId !== 'grafik') syncFromSheet();
+ document.querySelectorAll('.tab-content').forEach((el) => el.classList.remove('active'));
+ document.querySelectorAll('.tab-btn').forEach((el) => {
+ el.classList.remove('active');
+ el.setAttribute('aria-selected', 'false');
+ });
+ const target = document.getElementById(tabId);
+ if (target) target.classList.add('active');
+ if (btn) {
+ btn.classList.add('active');
+ btn.setAttribute('aria-selected', 'true');
+ }
+ if (tabId === 'grafik') {
+ drawAllCharts();
+ renderWeeklyProgress();
+ }
+ if (tabId === 'inspeksi') {
+ renderDaysMenu();
+ renderInspeksiHistory();
+ }
+ }
+
+ function saveSettings() {
+ const input = document.getElementById('webAppUrl');
+ const res = safeSetItem('wt_webapp_url', input ? input.value.trim() : '');
+ if (res.ok) {
+ showToast('Pengaturan berhasil disimpan.');
+ } else {
+ showToast('Gagal menyimpan pengaturan ke perangkat: ' + res.error);
+ }
+ fetchStockFromSheet();
+syncFromSheet();
+ }
+
+ function updateKimiaChartData(entry) {
+ const val = parseFloat(entry.pakai) || 0;
+ const chartData = safeGetJson(KIMIA_CHART_KEY, { labels: [], pac: [], kaporit: [], soda: [] });
+ const lbl = entry.date ? entry.date.slice(5) : ('#' + (chartData.labels.length + 1));
+ let idx = chartData.labels.indexOf(lbl);
+ if (idx === -1) {
+ chartData.labels.push(lbl);
+ chartData.pac.push(0);
+ chartData.kaporit.push(0);
+ chartData.soda.push(0);
+ idx = chartData.labels.length - 1;
+ }
+ if (entry.jenis === 'PAC') chartData.pac[idx] += val;
+ if (entry.jenis === 'KAPORIT') chartData.kaporit[idx] += val;
+ if (entry.jenis === 'SODA ASH') chartData.soda[idx] += val;
+ return safeSetItem(KIMIA_CHART_KEY, JSON.stringify(chartData));
+ }
+
+ function submitForm(event, type) {
+ event.preventDefault();
+ const form = event.target;
+ const data = Object.fromEntries(new FormData(form).entries());
+ data.type = type;
+data.id = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+ data.savedAt = new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+ const key = LOGS_PREFIX + type;
+ const logs = safeGetJson(key, []);
+ logs.unshift(data);
+ const saveLogRes = safeSetItem(key, JSON.stringify(logs));
+ let unitRes = { ok: true };
+ let kimiaRes = { ok: true };
+
+ if (type === 'inspeksi' && data.unit_id) {
+ unitRecords[data.unit_id] = data;
+ unitRes = saveUnitRecords();
+ }
+ if (type === 'kimia') {
+ kimiaRes = updateKimiaChartData(data) || { ok: true };
+ }
+
+ const storageOk = saveLogRes.ok && unitRes.ok && kimiaRes.ok;
+ const storageErr = saveLogRes.error || unitRes.error || kimiaRes.error || 'Memori penuh atau diblokir';
+ const confirmId = type === 'inspeksi' ? 'insSaveConfirm' : (type === 'harian' ? 'harianSaveConfirm' : (type === 'prev' ? 'prevSaveConfirm' : 'kimiaSaveConfirm'));
+
+ let statusTone = 'ok';
+ let labelDetail = '';
+ if (!storageOk) {
+ statusTone = 'err';
+ labelDetail = 'Gagal simpan ke localStorage (' + storageErr + ').';
+ } else if (type === 'inspeksi') {
+ statusTone = data.status === 'Normal' ? 'ok' : (data.status === 'Perlu Perhatian' ? 'warn' : 'err');
+ labelDetail = 'Inspeksi ' + fmtVal(data.unit_id) + ' tersimpan (' + data.savedAt + ') — Status: ' + fmtVal(data.status) + '.';
+ } else if (type === 'harian') {
+ statusTone = 'ok';
+ labelDetail = 'Laporan operator ' + data.date + ' tersimpan (' + data.savedAt + ').';
+ } else if (type === 'prev') {
+labelDetail = 'Laporan Prev ' + data.kode + ' tersimpan (' + data.savedAt + ').';
+} else if (type === 'kimia') {
+ statusTone = 'ok';
+ labelDetail = 'Pemakaian ' + fmtVal(data.jenis) + ' (' + fmtVal(data.pakai) + ' kg) tersimpan (' + data.savedAt + ').';
+ }
+
+ showSaveConfirm(confirmId, labelDetail, statusTone);
+
+ const url = getSavedUrl();
+ if (!url) alert('BELUM TERKIRIM: isi URL Web App di tab Pengaturan.');
+if (url) {
+ fetch(url, {
+ method: 'POST',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+ body: JSON.stringify(data)
+ })
+.then((r) => r.json()).then((j) => { if (!j.ok) throw new Error(j.error); })
+.catch((e) => { alert('BELUM MASUK SPREADSHEET: ' + e.message + '. Cek URL dan deployment Web App.'); throw e; })
+ .then(() => { syncFromSheet();
+ showToast(storageOk ? 'Tersimpan lokal & dikirim ke Google Sheets!' : 'Gagal simpan lokal, tetapi dikirim ke Google Sheets.');
+ if (storageOk) showSaveConfirm(confirmId, labelDetail + ' Terkirim ke Google Sheets.', statusTone);
+ })
+ .catch(() => {
+ showToast(storageOk ? 'Tersimpan lokal (gagal kirim ke Web App).' : 'Gagal simpan lokal & gagal kirim ke Web App.');
+ if (storageOk) showSaveConfirm(confirmId, labelDetail + ' Gagal kirim ke Web App.', statusTone === 'err' ? 'err' : 'warn');
+ });
+ } else {
+ showToast(storageOk ? 'Data berhasil disimpan secara lokal!' : 'Gagal menyimpan data ke localStorage.');
+ }
+
+ if (type === 'inspeksi') {
+ renderUnitForm();
+ renderUnitsMenu();
+ renderDaysMenu();
+ renderInspeksiHistory();
+ } else {
+ form.reset();
+ }
+ renderWeeklyProgress();
+ drawAllCharts();
+ }
+
+ function renderInspeksiHistory() {
+ const el = document.getElementById('riwayatInspeksi');
+ if (!el) return;
+ const logs = safeGetJson(LOGS_PREFIX + 'inspeksi', []);
+ if (!logs.length) {
+ el.innerHTML = '<p class="note">Belum ada data inspeksi periode 2027 yang disimpan di perangkat ini.</p>';
+ return;
+ }
+ el.innerHTML =
+ '<table><thead><tr><th>Tanggal / Hari</th><th>Area / Kode Alat</th><th>Vibrasi &amp; Suhu Motor</th><th>Vibrasi &amp; Suhu Pompa</th><th>Status</th></tr></thead><tbody>' +
+ logs.slice(0, 50).map((item) => {
+ const cls = item.status === 'Normal' ? 'badge-ok' : (item.status === 'Perlu Perhatian' ? 'badge-warn' : 'badge-err');
+ const mInfo = 'Vib: ' + fmtVal(item.motor_vib_de_v) + '/' + fmtVal(item.motor_vib_de_h) + ' | ' + fmtVal(item.motor_vib_nde_v) + '/' + fmtVal(item.motor_vib_nde_h) +
+ '<br>Suhu: ' + fmtVal(item.motor_temp_de) + '/' + fmtVal(item.motor_temp_bd) + '/' + fmtVal(item.motor_temp_nde) + ' °C';
+ const pInfo = 'Vib: ' + fmtVal(item.pompa_vib_de_v) + '/' + fmtVal(item.pompa_vib_de_h) + ' | ' + fmtVal(item.pompa_vib_nde_v) + '/' + fmtVal(item.pompa_vib_nde_h) +
+ '<br>Suhu: ' + fmtVal(item.pompa_temp_de) + '/' + fmtVal(item.pompa_temp_bd) + '/' + fmtVal(item.pompa_temp_nde) + ' °C';
+  return '<tr><td>' + fmtVal(item.date) + '<br><span class="note">' + fmtVal(item.hari) + '</span></td><td><strong>' + fmtVal(item.area) + '</strong><br>' + fmtVal(item.alat) + '</td><td>' + mInfo + '</td><td>' + pInfo + '</td><td><span class="badge ' + cls + '">' + fmtVal(item.status) + '</span></td></tr>';
+ }).join('') +
+ '</tbody></table>';
+ }
+
+ function drawLineChart(canvasId, labels, seriesList, minFloor) {
+ const canvas = document.getElementById(canvasId);
+ if (!canvas || !canvas.getContext) return;
+ const ctx = canvas.getContext('2d');
+ const W = canvas.width;
+ const H = canvas.height;
+ ctx.clearRect(0, 0, W, H);
+
+ const pad = { top: 20, right: 20, bottom: 36, left: 48 };
+ const plotW = W - pad.left - pad.right;
+ const plotH = H - pad.top - pad.bottom;
+
+ if (!labels || labels.length === 0) {
+ ctx.strokeStyle = '#e2e8f0';
+ ctx.lineWidth = 1;
+ for (let i = 0; i <= 4; i++) {
+ const y = pad.top + (plotH * i) / 4;
+ ctx.beginPath();
+ ctx.moveTo(pad.left, y);
+ ctx.lineTo(W - pad.right, y);
+ ctx.stroke();
+ }
+ ctx.fillStyle = '#94a3b8';
+ ctx.font = '14px system-ui, sans-serif';
+ ctx.textAlign = 'center';
+ ctx.fillText('Belum ada data untuk periode 2027', W / 2, H / 2);
+ ctx.textAlign = 'start';
+ return;
+ }
+
+ let allVals = [minFloor];
+ seriesList.forEach((s) => {
+ s.values.forEach((v) => {
+ if (typeof v === 'number' && !isNaN(v)) allVals.push(v);
+ });
+ });
+ const maxVal = Math.max(...allVals);
+ const safeMax = maxVal <= 0 ? 10 : maxVal * 1.1;
+
+ ctx.strokeStyle = '#e2e8f0';
+ ctx.lineWidth = 1;
+ ctx.font = '12px system-ui, sans-serif';
+ ctx.fillStyle = '#64748b';
+ for (let i = 0; i <= 4; i++) {
+ const y = pad.top + (plotH * i) / 4;
+ const val = safeMax * (1 - i / 4);
+ ctx.beginPath();
+ ctx.moveTo(pad.left, y);
+ ctx.lineTo(W - pad.right, y);
+ ctx.stroke();
+ ctx.fillText(val >= 10 ? String(Math.round(val)) : val.toFixed(1), 6, y + 4);
+ }
+
+ const n = labels.length;
+ const stepX = n > 1 ? plotW / (n - 1) : 0;
+ labels.forEach((lbl, i) => {
+ const x = n > 1 ? pad.left + i * stepX : pad.left + plotW / 2;
+ ctx.fillText(lbl, x - 14, H - 12);
+ });
+
+ seriesList.forEach((s) => {
+ ctx.strokeStyle = s.color;
+ ctx.lineWidth = 2.8;
+ ctx.beginPath();
+ s.values.forEach((v, i) => {
+ const x = n > 1 ? pad.left + i * stepX : pad.left + plotW / 2;
+ const y = pad.top + plotH * (1 - (v / safeMax));
+ if (i === 0) ctx.moveTo(x, y);
+ else ctx.lineTo(x, y);
+ });
+ ctx.stroke();
+
+ ctx.fillStyle = s.color;
+ s.values.forEach((v, i) => {
+ const x = n > 1 ? pad.left + i * stepX : pad.left + plotW / 2;
+ const y = pad.top + plotH * (1 - (v / safeMax));
+ ctx.beginPath();
+ ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+ ctx.fill();
+ });
+ });
+ }
+
+ function getAreaTrendData(area) {
+ const logs = safeGetJson(LOGS_PREFIX + 'inspeksi', [])
+ .filter((x) => x.area === area)
+ .slice(0, 10)
+ .reverse();
+
+ const subtitleEl = document.getElementById('chartAreaSubtitle');
+
+ if (logs.length >= 1) {
+ if (subtitleEl) {
+ subtitleEl.textContent = 'Menampilkan ' + logs.length + ' data inspeksi aktual untuk area ' + area + ' (periode 2027).';
+ }
+ const num = (v) => {
+ const n = parseFloat(v);
+ return isNaN(n) ? 0 : n;
+ };
+ return {
+ labels: logs.map((x) => x.date ? x.date.slice(5) : '-'),
+ motor_vib_de_v: logs.map((x) => num(x.motor_vib_de_v)),
+ motor_vib_nde_v: logs.map((x) => num(x.motor_vib_nde_v)),
+ pompa_vib_de_v: logs.map((x) => num(x.pompa_vib_de_v)),
+ pompa_vib_nde_v: logs.map((x) => num(x.pompa_vib_nde_v)),
+ motor_temp_de: logs.map((x) => num(x.motor_temp_de)),
+ motor_temp_bd: logs.map((x) => num(x.motor_temp_bd)),
+ pompa_temp_de: logs.map((x) => num(x.pompa_temp_de)),
+ pompa_temp_bd: logs.map((x) => num(x.pompa_temp_bd)),
+ air_ph: logs.map((x) => num(x.air_ph)),
+ air_turbidity: logs.map((x) => num(x.air_turbidity))
+ };
+ }
+
+ if (subtitleEl) {
+ subtitleEl.textContent = 'Belum ada data inspeksi periode 2027 untuk area ' + area + '.';
+ }
+ return EMPTY_TREND;
+ }
+
+ function drawAllCharts() {
+renderDashboard();
+ const filterEl = document.getElementById('chartAreaFilter');
+ const selectedArea = filterEl ? filterEl.value : 'WATER TREATMENT';
+ const trend = getAreaTrendData(selectedArea);
+
+ drawLineChart('vibrasiChart', trend.labels, [
+ { values: trend.motor_vib_de_v, color: '#0284c7' },
+ { values: trend.motor_vib_nde_v, color: '#0ea5e9' },
+ { values: trend.pompa_vib_de_v, color: '#d97706' },
+ { values: trend.pompa_vib_nde_v, color: '#dc2626' }
+ ], 4);
+
+ drawLineChart('suhuChart', trend.labels, [
+ { values: trend.motor_temp_de, color: '#0369a1' },
+ { values: trend.motor_temp_bd, color: '#16a34a' },
+ { values: trend.pompa_temp_de, color: '#d97706' },
+ { values: trend.pompa_temp_bd, color: '#dc2626' }
+ ], 60);
+
+ drawLineChart('kualitasChart', trend.labels, [
+ { values: trend.air_ph, color: '#7c3aed' },
+ { values: trend.air_turbidity, color: '#0d9488' }
+ ], 10);
+
+ const chartData = safeGetJson(KIMIA_CHART_KEY, { labels: [], pac: [], kaporit: [], soda: [] });
+ updateStockKpis(null);
+
+ const logsInspeksi = safeGetJson(LOGS_PREFIX + 'inspeksi', []);
+ if (logsInspeksi.length > 0) {
+ const normalCount = logsInspeksi.filter((x) => x.status === 'Normal').length;
+ document.getElementById('kpiInspeksi').textContent = Math.round((normalCount / logsInspeksi.length) * 100) + '%';
+ } else {
+ document.getElementById('kpiInspeksi').textContent = '-';
+ }
+
+ drawLineChart('kimiaChart', chartData.labels, [
+ { values: chartData.pac, color: '#0284c7' },
+ { values: chartData.kaporit, color: '#16a34a' },
+ { values: chartData.soda, color: '#dc2626' }
+ ], 150);
+ }
+
+ document.querySelectorAll('.tab-btn').forEach((btn) => {
+ btn.addEventListener('click', () => {
+ const tabId = btn.getAttribute('data-tab');
+ if (tabId) showTab(tabId, btn);
+ });
+ });
+
+ document.querySelectorAll('form[data-type]').forEach((form) => {
+ form.addEventListener('submit', (event) => {
+ submitForm(event, form.getAttribute('data-type'));
+ });
+ });
+
+ document.getElementById('btnBackToDays').addEventListener('click', () => {
+ renderDaysMenu();
+ showInspStep('days');
+ });
+
+ document.getElementById('btnBackToUnits').addEventListener('click', () => {
+ renderUnitsMenu();
+ showInspStep('units');
+ });
+
+ document.getElementById('btnResetInsp').addEventListener('click', () => {
+ if (confirm('Reset progres status semua unit inspeksi? (Riwayat tabel tetap tersimpan)')) {
+ unitRecords = {};
+safeSetItem('wt_reset_ts', String(Date.now()));
+ saveUnitRecords();
+ renderDaysMenu();
+ renderWeeklyProgress();
+ if (selectedDay) renderUnitsMenu();
+ showInspStep('days');
+ showToast('Progres unit inspeksi telah direset.');
+ }
+ });
+
+ const btnRefresh = document.getElementById('btnRefreshStock');
+ if (btnRefresh) btnRefresh.addEventListener('click', () => { fetchStockFromSheet(); syncFromSheet(); });
+
+ document.getElementById('chartAreaFilter').addEventListener('change', drawAllCharts);
+ document.getElementById('btnSaveSettings').addEventListener('click', saveSettings);
+
+ const urlInput = document.getElementById('webAppUrl');
+ if (urlInput) urlInput.value = getSavedUrl();
+
+ updateClock();
+ setInterval(updateClock, 30000);
+ renderWeeklyProgress();
+ renderDaysMenu();
+ renderInspeksiHistory();
+ drawAllCharts();
+ fetchStockFromSheet();
+document.getElementById('daftarAlat').innerHTML = INSPEKSI_SCHEDULE.flatMap((h) => h.units).map((u) => '<option value="' + u.id + '">' + u.name + '</option>').join('');
+renderRiwayatSheet();
+syncFromSheet();
+
+// ===== Tambahan: tanggal tetap, tanggal merah, standby, teks WA =====
+const LIBUR = ['2027-01-01','2027-01-05','2027-02-05','2027-02-06','2027-03-08','2027-03-09','2027-03-10','2027-03-11','2027-03-12','2027-03-15','2027-03-25','2027-03-26','2027-03-28','2027-05-01','2027-05-06','2027-05-17','2027-05-18','2027-05-19','2027-05-20','2027-06-01','2027-06-06','2027-08-15','2027-08-17','2027-12-24','2027-12-25','2027-12-26'];
+function hariIni() { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function tandaiTanggal(el) {
+let note = el.parentNode.querySelector('.libur-note');
+if (!note) { note = document.createElement('div'); note.className = 'libur-note'; note.style.cssText = 'color:#d32f2f;font-weight:700'; el.parentNode.appendChild(note); }
+const merah = el.value && (LIBUR.includes(el.value) || [0, 6].includes(new Date(el.value + 'T00:00').getDay()));
+note.textContent = merah ? 'Tanggal merah / akhir pekan' : '';
+el.style.color = merah ? '#d32f2f' : '';
+}
+function aturStandby() {
+const off = document.getElementById('insOperasi').value === 'Standby';
+document.querySelectorAll('#formInspeksi .param-section input, #formInspeksi .param-section select').forEach((i) => { i.disabled = off; });
+}
+document.querySelectorAll('input[type=date]').forEach((el) => {
+if (!el.value) el.value = (el.id === 'insDate' && safeGetJson('wt_ins_date', '')) || hariIni();
+tandaiTanggal(el);
+el.addEventListener('change', () => { tandaiTanggal(el); if (el.id === 'insDate') safeSetItem('wt_ins_date', JSON.stringify(el.value)); });
+});
+document.getElementById('insOperasi').addEventListener('change', aturStandby);
+document.getElementById('btnWA').addEventListener('click', () => {
+const d = Object.fromEntries(new FormData(document.getElementById('formHarian')).entries());
+let n = 0;
+const teksWA = OP_GRUP.map(([judul, items]) => '*' + judul + '*\n*' + d.date + '*\n' + items.map((l) => l + ' = ' + (d['a' + n++] || 0) + ' m³').join('\n')).join('\n\n');
+navigator.clipboard.writeText(teksWA).then(() => alert('Teks disalin'), () => prompt('Salin teks ini', teksWA));
+});
+
+function sudahMingguIni(id) {
+const r = unitRecords[id];
+if (!r || !r.date) return false;
+const d = new Date(hariIni() + 'T00:00Z');
+d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+const awal = d.toISOString().slice(0, 10);
+d.setUTCDate(d.getUTCDate() + 6);
+return r.date >= awal && r.date <= d.toISOString().slice(0, 10);
+}
+function esc(v) { return String(v || '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';'); }
+function batang(label, nilai, maks, warna, teks) {
+return '<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><div style="width:90px;font-size:13px">' + esc(label) + '</div><div style="flex:1;background:#eef2f7;border-radius:6px"><div style="height:18px;border-radius:6px;background:' + warna + ';width:' + (maks ? Math.max(0, nilai / maks * 100) : 0) + '%"></div></div><div style="min-width:64px;text-align:right;font-size:13px">' + esc(teks) + '</div></div>';
+}
+function angka(v) {
+let t = String(v || '').trim();
+if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+return parseFloat(t) || 0;
+}
+function grafikGaris(data) {
+const maks = Math.max(1, ...data.map((x) => x[1])) * 1.15;
+const x = (i) => data.length === 1 ? 200 : 40 + i * 330 / (data.length - 1);
+const y = (v) => 180 - Math.max(0, v) / maks * 160;
+const tulis = (px, py, t, extra) => '<text x="' + px + '" y="' + py + '" text-anchor="middle" font-size="10" fill="currentColor" ' + (extra || '') + '>' + esc(t) + '</text>';
+let svg = '<svg viewBox="0 0 400 210" style="width:100%;height:auto;margin-top:8px">';
+[0, 0.5, 1].forEach((f) => { const v = maks * f; svg += '<line x1="30" x2="390" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e2e8f0"/>'; });
+svg += '<polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="' + data.map((d, i) => x(i) + ',' + y(d[1])).join(' ') + '"/>';
+data.forEach((d, i) => {
+svg += '<circle cx="' + x(i) + '" cy="' + y(d[1]) + '" r="4" fill="#0284c7"/>';
+if (data.length <= 7 || i % 2 === (data.length - 1) % 2) svg += tulis(x(i), y(d[1]) - 8, Math.round(d[1]).toLocaleString('id-ID')) + tulis(x(i), 198, d[0].slice(8, 10) + '/' + d[0].slice(5, 7));
+});
+return svg + '</svg><p class="note">Satuan m³' + (data.length < 2 ? '. Garis tren muncul setelah ada data 2 hari.' : '') + '</p>';
+}
+function renderDashboard() {
+const semua = INSPEKSI_SCHEDULE.flatMap((h) => h.units);
+const grup = { Normal: [], Abnormal: [], Standby: [] };
+semua.forEach((u) => {
+const r = unitRecords[u.id];
+if (r) grup[r.operasi === 'Standby' ? 'Standby' : (r.status === 'Normal' ? 'Normal' : 'Abnormal')].push({ u, r });
+});
+const total = grup.Normal.length + grup.Abnormal.length + grup.Standby.length;
+document.getElementById('kondisiAlat').innerHTML =
+[['Normal', '#16a34a'], ['Abnormal', '#dc2626'], ['Standby', '#64748b']].map(([n, w]) => batang(n, grup[n].length, total, w, grup[n].length + ' alat')).join('') +
+grup.Abnormal.map(({ u, r }) => '<p style="color:#dc2626;margin:4px 0"><b>' + esc(u.id) + '</b> ' + esc(r.status) + (r.catatan ? ' - ' + esc(r.catatan) : '') + '</p>').join('');
+const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][new Date(hariIni() + 'T00:00').getDay()];
+const jadwal = INSPEKSI_SCHEDULE.find((h) => h.day.toLowerCase() === hari.toLowerCase());
+const belum = jadwal ? jadwal.units.filter((u) => !sudahMingguIni(u.id)) : [];
+document.getElementById('belumHariIni').textContent = !jadwal ? 'Hari ini tidak ada jadwal inspeksi.' :
+(belum.length ? 'Belum diisi hari ' + hari + ' (' + belum.length + '): ' + belum.map((u) => u.id).join(', ') : 'Jadwal ' + hari + ' sudah diisi semua.');
+const sel = document.getElementById('airItem');
+if (!sel.options.length) {
+OP_GRUP.flatMap((g) => g[1].map((l) => (g[0].startsWith('PEMAKAIAN') ? 'Intake ' : '') + l)).forEach((l, i) => sel.add(new Option(l, i)));
+sel.value = '1';
+sel.onchange = renderDashboard;
+}
+const perTanggal = new Map();
+safeGetJson('wt_riwayat_harian', []).slice(1).forEach((r) => perTanggal.set(r[0], angka(r[2 + Number(sel.value)])));
+const data = [...perTanggal].filter((x) => x[0]).sort((a, b) => a[0].localeCompare(b[0])).slice(-14);
+const maks = Math.max(0, ...data.map((x) => x[1]));
+document.getElementById('grafikAir').innerHTML = data.length ? grafikGaris(data) : '<p class="note">Belum ada laporan operator.</p>';
+}
+});
+</script>
+</body>
+</html>
