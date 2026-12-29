@@ -922,7 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
  }
 
  // Tempel URL Web App di sini agar semua HP/laptop otomatis terhubung
-const SHEET_WEBAPP_URL = '';
+const SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzRwyMEudEyziCWdIlsyT_cq65IyGs47sKrlq5mBpVxjHAQsmu28X8S7gJRN450PDrn/exec';
 function getSavedUrl() {
 try { return localStorage.getItem('wt_webapp_url') || SHEET_WEBAPP_URL; } catch (e) { return SHEET_WEBAPP_URL; }
 }
@@ -1571,7 +1571,6 @@ document.getElementById('daftarAlat').innerHTML = INSPEKSI_SCHEDULE.flatMap((h) 
 renderRiwayatSheet();
 syncFromSheet();
 });
-https://script.google.com/macros/s/AKfycbzRwyMEudEyziCWdIlsyT_cq65IyGs47sKrlq5mBpVxjHAQsmu28X8S7gJRN450PDrn/exec
 </script>
 </body>
 </html>
